@@ -38,3 +38,7 @@ code --install-extension cuffscript-v[version number].vsix
 ## License
 
 Apache License 2.0, like CuffScript. See [LICENSE](LICENSE).
+
+## Note
+
+If CuffScript's syntax or keywords change, this extension will change as well.
