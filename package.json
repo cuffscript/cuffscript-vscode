@@ -1,0 +1,51 @@
+{
+  "name": "cuffscript",
+  "displayName": "CuffScript",
+  "description": "Syntax highlighting for CuffScript (.cuff)",
+  "version": "0.1.0",
+  "publisher": "cuffscript",
+  "license": "Apache-2.0",
+  "icon": "images/icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/cuffscript/cuffscript-vscode.git"
+  },
+  "bugs": {
+    "url": "https://github.com/cuffscript/cuffscript-vscode/issues"
+  },
+  "homepage": "https://github.com/cuffscript/cuffscript",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "keywords": [
+    "cuffscript",
+    "cuff",
+    "syntax",
+    "highlighting"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "cuffscript",
+        "aliases": [
+          "CuffScript",
+          "cuff"
+        ],
+        "extensions": [
+          ".cuff"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "cuffscript",
+        "scopeName": "source.cuff",
+        "path": "./syntaxes/cuff.tmLanguage.json"
+      }
+    ]
+  }
+}

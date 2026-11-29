@@ -1,0 +1,942 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "CuffScript",
+  "scopeName": "source.cuff",
+  "fileTypes": [
+    "cuff"
+  ],
+  "patterns": [
+    {
+      "include": "#use-statement"
+    },
+    {
+      "include": "#function-header"
+    },
+    {
+      "include": "#class-header"
+    },
+    {
+      "include": "#loop-header"
+    },
+    {
+      "include": "#or-else-as"
+    },
+    {
+      "include": "#declaration"
+    },
+    {
+      "include": "#expression"
+    }
+  ],
+  "repository": {
+    "comment": {
+      "patterns": [
+        {
+          "name": "comment.block.note.cuff",
+          "begin": "^(\\s*)(note:)[ \\t]*$",
+          "beginCaptures": {
+            "2": {
+              "name": "punctuation.definition.comment.cuff"
+            }
+          },
+          "end": "endnote(?![A-Za-z0-9_]).*$",
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.definition.comment.cuff"
+            }
+          }
+        },
+        {
+          "name": "comment.block.note.cuff",
+          "begin": "(?<![A-Za-z0-9_])(note:)(?=[ \\t]*$)",
+          "beginCaptures": {
+            "1": {
+              "name": "punctuation.definition.comment.cuff"
+            }
+          },
+          "end": "(endnote)(?![A-Za-z0-9_])",
+          "endCaptures": {
+            "1": {
+              "name": "punctuation.definition.comment.cuff"
+            }
+          }
+        },
+        {
+          "name": "comment.line.note.cuff",
+          "match": "(?<![A-Za-z0-9_])(note:).*$",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.comment.cuff"
+            }
+          }
+        }
+      ]
+    },
+    "string-escape": {
+      "patterns": [
+        {
+          "match": "\\\\[\"'\\\\ntr]",
+          "name": "constant.character.escape.cuff"
+        },
+        {
+          "match": "\\\\.",
+          "name": "constant.character.escape.kept.cuff"
+        }
+      ]
+    },
+    "string-double": {
+      "name": "string.quoted.double.cuff",
+      "begin": "\"",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.begin.cuff"
+        }
+      },
+      "end": "\"",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.end.cuff"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#string-escape"
+        }
+      ]
+    },
+    "string-single": {
+      "name": "string.quoted.single.cuff",
+      "begin": "'",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.begin.cuff"
+        }
+      },
+      "end": "'",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.end.cuff"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#string-escape"
+        }
+      ]
+    },
+    "string-single-in-fstring": {
+      "name": "string.quoted.single.cuff",
+      "begin": "'",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.begin.cuff"
+        }
+      },
+      "end": "(')|(?=\")",
+      "endCaptures": {
+        "1": {
+          "name": "punctuation.definition.string.end.cuff"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#string-escape"
+        }
+      ]
+    },
+    "fstring": {
+      "name": "string.quoted.double.interpolated.cuff",
+      "begin": "(?<![A-Za-z0-9_])(f)(\")",
+      "beginCaptures": {
+        "1": {
+          "name": "storage.type.string.cuff"
+        },
+        "2": {
+          "name": "punctuation.definition.string.begin.cuff"
+        }
+      },
+      "end": "\"",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.end.cuff"
+        }
+      },
+      "patterns": [
+        {
+          "match": "\\{\\{|\\}\\}",
+          "name": "constant.character.escape.brace.cuff"
+        },
+        {
+          "include": "#string-escape"
+        },
+        {
+          "name": "meta.interpolation.cuff",
+          "begin": "\\{",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.section.interpolation.begin.cuff"
+            }
+          },
+          "end": "(\\})|(?=\")",
+          "endCaptures": {
+            "1": {
+              "name": "punctuation.section.interpolation.end.cuff"
+            }
+          },
+          "patterns": [
+            {
+              "include": "#fexpression"
+            }
+          ]
+        }
+      ]
+    },
+    "brace-group-in-fstring": {
+      "begin": "\\{",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.section.braces.begin.cuff"
+        }
+      },
+      "end": "(\\})|(?=\")",
+      "endCaptures": {
+        "1": {
+          "name": "punctuation.section.braces.end.cuff"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#fexpression"
+        }
+      ]
+    },
+    "pattern-literal": {
+      "name": "string.regexp.cuff",
+      "begin": "(?<![A-Za-z0-9_])(p)(\")",
+      "beginCaptures": {
+        "1": {
+          "name": "storage.type.pattern.cuff"
+        },
+        "2": {
+          "name": "punctuation.definition.string.begin.cuff"
+        }
+      },
+      "end": "(\")([A-Za-z0-9_]*)",
+      "endCaptures": {
+        "1": {
+          "name": "punctuation.definition.string.end.cuff"
+        },
+        "2": {
+          "name": "storage.modifier.flag.cuff"
+        }
+      },
+      "patterns": [
+        {
+          "match": "\\G[+*?]",
+          "name": "string.regexp.cuff"
+        },
+        {
+          "include": "#pattern-body"
+        }
+      ]
+    },
+    "pattern-body": {
+      "patterns": [
+        {
+          "match": "\\\\\"",
+          "name": "constant.character.escape.quote.cuff"
+        },
+        {
+          "match": "\\\\[\\[\\]()<>{}+*?~|.\\\\:!]",
+          "name": "constant.character.escape.cuff"
+        },
+        {
+          "match": "\\\\.",
+          "name": "invalid.illegal.escape.cuff"
+        },
+        {
+          "name": "meta.choice.cuff",
+          "begin": "(\\[)(one)(:)",
+          "beginCaptures": {
+            "1": {
+              "name": "punctuation.definition.choice.begin.cuff"
+            },
+            "2": {
+              "name": "keyword.control.choice.cuff"
+            },
+            "3": {
+              "name": "punctuation.separator.cuff"
+            }
+          },
+          "end": "(\\])((?:\\d+(?:~\\d*)?|~\\d+|[+*?])\\??)?|(?=\")",
+          "endCaptures": {
+            "1": {
+              "name": "punctuation.definition.choice.end.cuff"
+            },
+            "2": {
+              "name": "keyword.operator.quantifier.cuff"
+            }
+          },
+          "patterns": [
+            {
+              "match": "\\\\\"",
+              "name": "constant.character.escape.quote.cuff"
+            },
+            {
+              "match": "\\|",
+              "name": "punctuation.separator.alternation.cuff"
+            }
+          ]
+        },
+        {
+          "name": "meta.group.named.cuff",
+          "begin": "(<)([A-Za-z_][A-Za-z0-9_]*)(:)",
+          "beginCaptures": {
+            "1": {
+              "name": "punctuation.definition.group.begin.cuff"
+            },
+            "2": {
+              "name": "entity.name.tag.capture.cuff"
+            },
+            "3": {
+              "name": "punctuation.separator.cuff"
+            }
+          },
+          "end": "(>)((?:\\d+(?:~\\d*)?|~\\d+|[+*?])\\??)?|(?=\")",
+          "endCaptures": {
+            "1": {
+              "name": "punctuation.definition.group.end.cuff"
+            },
+            "2": {
+              "name": "keyword.operator.quantifier.cuff"
+            }
+          },
+          "patterns": [
+            {
+              "match": "\\G[+*?]",
+              "name": "string.regexp.cuff"
+            },
+            {
+              "include": "#pattern-body"
+            }
+          ]
+        },
+        {
+          "name": "meta.group.cuff",
+          "begin": "\\(",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.definition.group.begin.cuff"
+            }
+          },
+          "end": "(\\))((?:\\d+(?:~\\d*)?|~\\d+|[+*?])\\??)?|(?=\")",
+          "endCaptures": {
+            "1": {
+              "name": "punctuation.definition.group.end.cuff"
+            },
+            "2": {
+              "name": "keyword.operator.quantifier.cuff"
+            }
+          },
+          "patterns": [
+            {
+              "match": "\\G[+*?]",
+              "name": "string.regexp.cuff"
+            },
+            {
+              "include": "#pattern-body"
+            }
+          ]
+        },
+        {
+          "match": "(\\[)(edge|start|end)(\\])",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.token.begin.cuff"
+            },
+            "2": {
+              "name": "keyword.control.anchor.cuff"
+            },
+            "3": {
+              "name": "punctuation.definition.token.end.cuff"
+            }
+          }
+        },
+        {
+          "match": "(\\[)(num|let|low|up|str|word|sp|nl|any|int|float|hex|email|phone|url)(\\])((?:\\d+(?:~\\d*)?|~\\d+|[+*?])\\??)?",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.token.begin.cuff"
+            },
+            "2": {
+              "name": "support.constant.token.cuff"
+            },
+            "3": {
+              "name": "punctuation.definition.token.end.cuff"
+            },
+            "4": {
+              "name": "keyword.operator.quantifier.cuff"
+            }
+          }
+        },
+        {
+          "match": "(\\[)(!?)((?:\\\\\"|[^\\]\"])*)(\\])((?:\\d+(?:~\\d*)?|~\\d+|[+*?])\\??)?",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.set.begin.cuff"
+            },
+            "2": {
+              "name": "keyword.operator.negation.cuff"
+            },
+            "3": {
+              "name": "constant.other.character-class.set.cuff"
+            },
+            "4": {
+              "name": "punctuation.definition.set.end.cuff"
+            },
+            "5": {
+              "name": "keyword.operator.quantifier.cuff"
+            }
+          }
+        },
+        {
+          "match": "[+*?]\\??",
+          "name": "keyword.operator.quantifier.cuff"
+        }
+      ]
+    },
+    "use-statement": {
+      "begin": "(?<![A-Za-z0-9_])(use)(?![A-Za-z0-9_])",
+      "beginCaptures": {
+        "1": {
+          "name": "keyword.control.import.cuff"
+        }
+      },
+      "end": "$",
+      "patterns": [
+        {
+          "include": "#comment"
+        },
+        {
+          "match": "(DLC)(:)([A-Za-z_][A-Za-z0-9_]*)",
+          "captures": {
+            "1": {
+              "name": "entity.name.namespace.cuff"
+            },
+            "2": {
+              "name": "punctuation.separator.cuff"
+            },
+            "3": {
+              "name": "support.class.library.cuff"
+            }
+          }
+        },
+        {
+          "match": ",",
+          "name": "punctuation.separator.comma.cuff"
+        },
+        {
+          "match": "([A-Za-z_][A-Za-z0-9_]*)\\s+(from)(?![A-Za-z0-9_])\\s*(.*)$",
+          "captures": {
+            "1": {
+              "name": "entity.name.namespace.module.cuff"
+            },
+            "2": {
+              "name": "keyword.control.import.cuff"
+            },
+            "3": {
+              "name": "string.unquoted.path.cuff"
+            }
+          }
+        }
+      ]
+    },
+    "function-header": {
+      "begin": "(?<![A-Za-z0-9_])(func)\\s+([A-Za-z_][A-Za-z0-9_]*)\\s*(\\()",
+      "beginCaptures": {
+        "1": {
+          "name": "storage.type.function.cuff"
+        },
+        "2": {
+          "name": "entity.name.function.cuff"
+        },
+        "3": {
+          "name": "punctuation.section.parameters.begin.cuff"
+        }
+      },
+      "end": "\\)",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.section.parameters.end.cuff"
+        }
+      },
+      "patterns": [
+        {
+          "match": "(?<![A-Za-z0-9_])((?:any|number|str|list|map|boolean|match|pattern|object|empty|[A-Z][A-Za-z0-9_]*))\\s+((?!(?:if|else|loop|repeat|while|each|stop|skip|return|fail|await|in|to|at|do|end|with|or_else|from|use|endnote|constant|global|private|async|pure|func|class|extends|add|remove|is|matches|isa|not|and|or|true|false|empty|self|super|note)(?![A-Za-z0-9_]))[A-Za-z_][A-Za-z0-9_]*)(?![A-Za-z0-9_])",
+          "captures": {
+            "1": {
+              "patterns": [
+                {
+                  "match": "\\b(?:any|number|str|list|map|boolean|match|pattern|object|empty)\\b",
+                  "name": "storage.type.cuff"
+                },
+                {
+                  "match": ".+",
+                  "name": "entity.name.type.class.cuff"
+                }
+              ]
+            },
+            "2": {
+              "name": "variable.parameter.cuff"
+            }
+          }
+        },
+        {
+          "include": "#parameter-default"
+        }
+      ]
+    },
+    "parameter-default": {
+      "patterns": [
+        {
+          "begin": "\\(",
+          "end": "\\)",
+          "patterns": [
+            {
+              "include": "#parameter-default"
+            }
+          ]
+        },
+        {
+          "include": "#expression"
+        }
+      ]
+    },
+    "class-header": {
+      "match": "(?<![A-Za-z0-9_])(class)\\s+([A-Za-z_][A-Za-z0-9_]*)(?:\\s+(extends)\\s+([A-Za-z_][A-Za-z0-9_]*))?",
+      "captures": {
+        "1": {
+          "name": "storage.type.class.cuff"
+        },
+        "2": {
+          "name": "entity.name.type.class.cuff"
+        },
+        "3": {
+          "name": "storage.modifier.extends.cuff"
+        },
+        "4": {
+          "name": "entity.other.inherited-class.cuff"
+        }
+      }
+    },
+    "loop-header": {
+      "patterns": [
+        {
+          "match": "(?<![A-Za-z0-9_])(loop)\\s+(repeat)\\s+((?:any|number|str|list|map|boolean|match|pattern|object|empty|[A-Z][A-Za-z0-9_]*))\\s+((?!(?:if|else|loop|repeat|while|each|stop|skip|return|fail|await|in|to|at|do|end|with|or_else|from|use|endnote|constant|global|private|async|pure|func|class|extends|add|remove|is|matches|isa|not|and|or|true|false|empty|self|super|note)(?![A-Za-z0-9_]))[A-Za-z_][A-Za-z0-9_]*)(?=\\s*=)",
+          "captures": {
+            "1": {
+              "name": "keyword.control.loop.cuff"
+            },
+            "2": {
+              "name": "keyword.control.loop.cuff"
+            },
+            "3": {
+              "patterns": [
+                {
+                  "match": "\\b(?:any|number|str|list|map|boolean|match|pattern|object|empty)\\b",
+                  "name": "storage.type.cuff"
+                },
+                {
+                  "match": ".+",
+                  "name": "entity.name.type.class.cuff"
+                }
+              ]
+            },
+            "4": {
+              "patterns": [
+                {
+                  "match": "\\b[A-Z][A-Z0-9_]*\\b",
+                  "name": "variable.other.constant.cuff"
+                },
+                {
+                  "match": ".+",
+                  "name": "variable.other.readwrite.cuff"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "match": "(?<![A-Za-z0-9_])(loop)\\s+(each)\\s+((?:any|number|str|list|map|boolean|match|pattern|object|empty|[A-Z][A-Za-z0-9_]*))\\s+((?!(?:if|else|loop|repeat|while|each|stop|skip|return|fail|await|in|to|at|do|end|with|or_else|from|use|endnote|constant|global|private|async|pure|func|class|extends|add|remove|is|matches|isa|not|and|or|true|false|empty|self|super|note)(?![A-Za-z0-9_]))[A-Za-z_][A-Za-z0-9_]*)(?=\\s+in(?![A-Za-z0-9_]))",
+          "captures": {
+            "1": {
+              "name": "keyword.control.loop.cuff"
+            },
+            "2": {
+              "name": "keyword.control.loop.cuff"
+            },
+            "3": {
+              "patterns": [
+                {
+                  "match": "\\b(?:any|number|str|list|map|boolean|match|pattern|object|empty)\\b",
+                  "name": "storage.type.cuff"
+                },
+                {
+                  "match": ".+",
+                  "name": "entity.name.type.class.cuff"
+                }
+              ]
+            },
+            "4": {
+              "patterns": [
+                {
+                  "match": "\\b[A-Z][A-Z0-9_]*\\b",
+                  "name": "variable.other.constant.cuff"
+                },
+                {
+                  "match": ".+",
+                  "name": "variable.other.readwrite.cuff"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "or-else-as": {
+      "match": "(?<![A-Za-z0-9_])(or_else)\\s+(as)\\s+((?:any|number|str|list|map|boolean|match|pattern|object|empty|[A-Z][A-Za-z0-9_]*))\\s+((?!(?:if|else|loop|repeat|while|each|stop|skip|return|fail|await|in|to|at|do|end|with|or_else|from|use|endnote|constant|global|private|async|pure|func|class|extends|add|remove|is|matches|isa|not|and|or|true|false|empty|self|super|note)(?![A-Za-z0-9_]))[A-Za-z_][A-Za-z0-9_]*)(?![A-Za-z0-9_])",
+      "captures": {
+        "1": {
+          "name": "keyword.control.cuff"
+        },
+        "2": {
+          "name": "keyword.control.cuff"
+        },
+        "3": {
+          "patterns": [
+            {
+              "match": "\\b(?:any|number|str|list|map|boolean|match|pattern|object|empty)\\b",
+              "name": "storage.type.cuff"
+            },
+            {
+              "match": ".+",
+              "name": "entity.name.type.class.cuff"
+            }
+          ]
+        },
+        "4": {
+          "patterns": [
+            {
+              "match": "\\b[A-Z][A-Z0-9_]*\\b",
+              "name": "variable.other.constant.cuff"
+            },
+            {
+              "match": ".+",
+              "name": "variable.other.readwrite.cuff"
+            }
+          ]
+        }
+      }
+    },
+    "declaration": {
+      "match": "(?<![A-Za-z0-9_])((?:(?:private|constant)\\s+)*)((?:any|number|str|list|map|boolean|match|pattern|object|empty|[A-Z][A-Za-z0-9_]*))\\s+((?!(?:if|else|loop|repeat|while|each|stop|skip|return|fail|await|in|to|at|do|end|with|or_else|from|use|endnote|constant|global|private|async|pure|func|class|extends|add|remove|is|matches|isa|not|and|or|true|false|empty|self|super|note)(?![A-Za-z0-9_]))[A-Za-z_][A-Za-z0-9_]*)(?=\\s*=(?!=))",
+      "captures": {
+        "1": {
+          "patterns": [
+            {
+              "match": "(?<![A-Za-z0-9_])(?:private|constant)(?![A-Za-z0-9_])",
+              "name": "storage.modifier.cuff"
+            }
+          ]
+        },
+        "2": {
+          "patterns": [
+            {
+              "match": "\\b(?:any|number|str|list|map|boolean|match|pattern|object|empty)\\b",
+              "name": "storage.type.cuff"
+            },
+            {
+              "match": ".+",
+              "name": "entity.name.type.class.cuff"
+            }
+          ]
+        },
+        "3": {
+          "patterns": [
+            {
+              "match": "\\b[A-Z][A-Z0-9_]*\\b",
+              "name": "variable.other.constant.cuff"
+            },
+            {
+              "match": ".+",
+              "name": "variable.other.readwrite.cuff"
+            }
+          ]
+        }
+      }
+    },
+    "numbers": {
+      "match": "(?<![A-Za-z0-9_])\\d+(?:\\.\\d+)?(?:[eE][+-]?\\d+)?(?![A-Za-z0-9_])",
+      "name": "constant.numeric.cuff"
+    },
+    "keywords": {
+      "patterns": [
+        {
+          "match": "(?<![A-Za-z0-9_])(do)(:)",
+          "captures": {
+            "1": {
+              "name": "keyword.control.cuff"
+            },
+            "2": {
+              "name": "punctuation.separator.cuff"
+            }
+          }
+        },
+        {
+          "match": "(?<![A-Za-z0-9_])(?:if|else|loop|repeat|while|each|stop|skip|return|fail|await|in|to|at|do|end|with|or_else|from|use|endnote)(?![A-Za-z0-9_])",
+          "name": "keyword.control.cuff"
+        },
+        {
+          "match": "(?<![A-Za-z0-9_])(?:func|class|extends)(?![A-Za-z0-9_])",
+          "name": "storage.type.cuff"
+        },
+        {
+          "match": "(?<![A-Za-z0-9_])(?:constant|global|private|async|pure)(?![A-Za-z0-9_])",
+          "name": "storage.modifier.cuff"
+        },
+        {
+          "match": "(?<![A-Za-z0-9_])(?:add|remove)(?![A-Za-z0-9_])",
+          "name": "keyword.other.cuff"
+        },
+        {
+          "match": "(?<![A-Za-z0-9_])(?:is|matches|isa|not|and|or)(?![A-Za-z0-9_])",
+          "name": "keyword.operator.word.cuff"
+        },
+        {
+          "match": "(?<![A-Za-z0-9_])(?:true|false|empty)(?![A-Za-z0-9_])",
+          "name": "constant.language.cuff"
+        },
+        {
+          "match": "(?<![A-Za-z0-9_])(?:self|super)(?![A-Za-z0-9_])",
+          "name": "variable.language.cuff"
+        }
+      ]
+    },
+    "calls": {
+      "patterns": [
+        {
+          "match": "(\\.)(abs|acos|asin|atan|atan2|average|bit_and|bit_not|bit_or|bit_shl|bit_shr|bit_test|bit_xor|ceil|char_code|clamp|contains|copy|cos|count|done|ends_with|entries|exp|find|find_all|flatten|floor|from_base|from_json|has_key|index_of|join|keys|length|log|log10|log2|lower|match|merge|mod|pow|repeat|replace|replace_all|reverse|round|sign|sin|sort|split|sqrt|starts_with|sum|tan|to_base|to_boolean|to_json|to_number|to_str|trim|trim_end|trim_start|trunc|unique|upper|values)(?=\\s*\\()",
+          "captures": {
+            "1": {
+              "name": "punctuation.accessor.cuff"
+            },
+            "2": {
+              "name": "support.function.method.cuff"
+            }
+          }
+        },
+        {
+          "match": "(\\.)([A-Za-z_][A-Za-z0-9_]*)(?=\\s*\\()",
+          "captures": {
+            "1": {
+              "name": "punctuation.accessor.cuff"
+            },
+            "2": {
+              "name": "entity.name.function.method.cuff"
+            }
+          }
+        },
+        {
+          "match": "(\\.)([A-Za-z_][A-Za-z0-9_]*)",
+          "captures": {
+            "1": {
+              "name": "punctuation.accessor.cuff"
+            },
+            "2": {
+              "name": "variable.other.property.cuff"
+            }
+          }
+        },
+        {
+          "match": "(?<![A-Za-z0-9_])(?:args|assert|contains|copy|count|exit|find|find_all|index_of|input|length|match|pattern|print|print_error|replace|replace_all|split|task_done|to_boolean|to_number|to_str|type_of)(?=\\s*\\()",
+          "name": "support.function.builtin.cuff"
+        },
+        {
+          "match": "(?<![A-Za-z0-9_])(?:csv_parse|csv_parse_records|csv_write|csv_write_records|datetime_format|datetime_make|datetime_offset|datetime_parse|datetime_parts|file_add|file_copy|file_exist|file_isdir|file_list|file_makedir|file_move|file_read|file_readlines|file_remove|file_removedir|file_size|file_write|from_json|hash_base64_decode|hash_base64_encode|hash_base64url_decode|hash_base64url_encode|hash_crc32|hash_equal|hash_from_bytes|hash_hex_decode|hash_hex_encode|hash_hmac_sha256|hash_hmac_sha512|hash_md5|hash_pbkdf2_sha256|hash_sha1|hash_sha256|hash_sha512|hash_to_bytes|hw_analog|hw_battery|hw_beep|hw_button|hw_led|hw_pin|hw_pwm|hw_screen_text|hw_sensor|hw_serial|hw_supports|list_average|list_flatten|list_join|list_range|list_reverse|list_sort|list_sum|list_unique|map_entries|map_has_key|map_keys|map_merge|map_values|math_abs|math_acos|math_asin|math_atan|math_atan2|math_bit_and|math_bit_not|math_bit_or|math_bit_shl|math_bit_shr|math_bit_test|math_bit_xor|math_ceil|math_clamp|math_cos|math_e|math_exp|math_floor|math_from_base|math_log|math_log10|math_log2|math_max|math_min|math_mod|math_pi|math_pow|math_round|math_sign|math_sin|math_sqrt|math_tan|math_to_base|math_trunc|network_get|network_post|path_basename|path_dirname|path_extension|path_is_absolute|path_join|path_normalize|path_relative|path_split|path_stem|path_with_extension|random_choice|random_float|random_int|random_seed|random_shuffle|str_char_code|str_ends_with|str_from_char_code|str_lower|str_pad_left|str_pad_right|str_repeat|str_starts_with|str_trim|str_trim_end|str_trim_start|str_upper|time_now|time_sleep|time_timestamp|to_boolean|to_json|to_number|to_str)(?=\\s*\\()",
+          "name": "support.function.library.cuff"
+        },
+        {
+          "match": "(?<![A-Za-z0-9_])[A-Z][A-Za-z0-9_]*(?=\\s*\\()",
+          "name": "entity.name.type.class.cuff"
+        },
+        {
+          "match": "(?<![A-Za-z0-9_])[A-Za-z_][A-Za-z0-9_]*(?=\\s*\\()",
+          "name": "entity.name.function.call.cuff"
+        }
+      ]
+    },
+    "names": {
+      "patterns": [
+        {
+          "match": "(?<![A-Za-z0-9_])[A-Z][A-Z0-9_]*(?![A-Za-z0-9_])",
+          "name": "variable.other.constant.cuff"
+        },
+        {
+          "match": "(?<![A-Za-z0-9_])[A-Z][A-Za-z0-9_]*",
+          "name": "entity.name.type.class.cuff"
+        }
+      ]
+    },
+    "operators": {
+      "patterns": [
+        {
+          "match": "\\*\\*|[+\\-*/%]",
+          "name": "keyword.operator.arithmetic.cuff"
+        },
+        {
+          "match": "<=|>=|<|>",
+          "name": "keyword.operator.comparison.cuff"
+        },
+        {
+          "match": "!",
+          "name": "keyword.operator.logical.cuff"
+        },
+        {
+          "match": "=",
+          "name": "keyword.operator.assignment.cuff"
+        },
+        {
+          "match": "~",
+          "name": "keyword.operator.range.cuff"
+        },
+        {
+          "match": ",",
+          "name": "punctuation.separator.comma.cuff"
+        },
+        {
+          "match": ":",
+          "name": "punctuation.separator.key-value.cuff"
+        },
+        {
+          "match": "[()\\[\\]{}]",
+          "name": "punctuation.section.brackets.cuff"
+        }
+      ]
+    },
+    "isa": {
+      "match": "(?<![A-Za-z0-9_])(isa)\\s+([A-Za-z_][A-Za-z0-9_]*)",
+      "captures": {
+        "1": {
+          "name": "keyword.operator.word.cuff"
+        },
+        "2": {
+          "name": "entity.name.type.class.cuff"
+        }
+      }
+    },
+    "expression": {
+      "patterns": [
+        {
+          "include": "#comment"
+        },
+        {
+          "include": "#fstring"
+        },
+        {
+          "include": "#pattern-literal"
+        },
+        {
+          "include": "#string-double"
+        },
+        {
+          "include": "#string-single"
+        },
+        {
+          "include": "#numbers"
+        },
+        {
+          "include": "#isa"
+        },
+        {
+          "include": "#keywords"
+        },
+        {
+          "include": "#calls"
+        },
+        {
+          "include": "#names"
+        },
+        {
+          "include": "#operators"
+        }
+      ]
+    },
+    "fexpression": {
+      "patterns": [
+        {
+          "include": "#fstring"
+        },
+        {
+          "include": "#pattern-literal"
+        },
+        {
+          "include": "#string-single-in-fstring"
+        },
+        {
+          "include": "#numbers"
+        },
+        {
+          "include": "#isa"
+        },
+        {
+          "include": "#keywords"
+        },
+        {
+          "include": "#calls"
+        },
+        {
+          "include": "#names"
+        },
+        {
+          "include": "#brace-group-in-fstring"
+        },
+        {
+          "patterns": [
+            {
+              "match": "\\*\\*|[+\\-*/%]",
+              "name": "keyword.operator.arithmetic.cuff"
+            },
+            {
+              "match": "<=|>=|<|>",
+              "name": "keyword.operator.comparison.cuff"
+            },
+            {
+              "match": "!",
+              "name": "keyword.operator.logical.cuff"
+            },
+            {
+              "match": "=",
+              "name": "keyword.operator.assignment.cuff"
+            },
+            {
+              "match": "~",
+              "name": "keyword.operator.range.cuff"
+            },
+            {
+              "match": ",",
+              "name": "punctuation.separator.comma.cuff"
+            },
+            {
+              "match": ":",
+              "name": "punctuation.separator.key-value.cuff"
+            },
+            {
+              "match": "[()\\[\\]]",
+              "name": "punctuation.section.brackets.cuff"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
