@@ -32,7 +32,7 @@ Download the `.vsix` file, then in VS Code open the **Extensions** view, choose 
 VSIX...**. Or from a terminal:
 
 ```text
-code --install-extension cuffscript-0.1.0.vsix
+code --install-extension cuffscript-v[version number].vsix
 ```
 
 ## License
