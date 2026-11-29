@@ -1,0 +1,100 @@
+name: Update CHANGELOG on Release
+
+'on':
+    release:
+        types:
+            - published
+
+permissions:
+    contents: write
+    pull-requests: write
+
+jobs:
+    update-changelog:
+        runs-on: ubuntu-latest
+        steps:
+            -
+                name: Checkout main
+                uses: actions/checkout@v4
+                with:
+                    ref: main
+                    fetch-depth: 0
+            -
+                name: Prepare branch
+                shell: bash
+                env:
+                    RELEASE_TAG: ${{ github.event.release.tag_name }}
+                run: |
+                    git pull --rebase origin main
+                    BRANCH="chore/update-changelog-$RELEASE_TAG"
+                    git checkout -B "$BRANCH"
+            -
+                name: Update changelog
+                shell: bash
+                env:
+                    RELEASE_BODY: ${{ github.event.release.body }}
+                    RELEASE_TAG: ${{ github.event.release.tag_name }}
+                    RELEASE_PUBLISHED_AT: ${{ github.event.release.published_at }}
+                run: |
+                    # The file of the extension's repository is at its root, where the marketplace looks for it. A
+                    # title line at the top (`# Changelog`) stays above the new entry.
+                    touch CHANGELOG.md
+
+                    RELEASE_DATE=$(date -d "$RELEASE_PUBLISHED_AT" +"%Y-%m-%d")
+
+                    TITLE=""
+                    OLD_ENTRIES=$(mktemp)
+                    if head -n 1 CHANGELOG.md | grep -q '^# '; then
+                        TITLE=$(head -n 1 CHANGELOG.md)
+                        tail -n +2 CHANGELOG.md | sed '/./,$!d' > "$OLD_ENTRIES"
+                    else
+                        cp CHANGELOG.md "$OLD_ENTRIES"
+                    fi
+
+                    {
+                        if [ -n "$TITLE" ]; then
+                            echo "$TITLE"
+                            echo ""
+                        fi
+
+                        echo "## ${RELEASE_TAG} - ${RELEASE_DATE}"
+                        echo ""
+                        printf '%s\n' "$RELEASE_BODY"
+
+                        if [ -s "$OLD_ENTRIES" ]; then
+                            echo ""
+                            echo "---"
+                            echo ""
+
+                            cat "$OLD_ENTRIES"
+                        fi
+                    } > temp.md
+
+                    mv temp.md CHANGELOG.md
+            -
+                name: Create pull request
+                shell: bash
+                env:
+                    GH_TOKEN: ${{ github.token }}
+                    RELEASE_TAG: ${{ github.event.release.tag_name }}
+                run: |
+                    git config user.name "github-actions[bot]"
+                    git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+                    BRANCH="chore/update-changelog-$RELEASE_TAG"
+                    git checkout "$BRANCH"
+                    git add CHANGELOG.md
+
+                    if git diff --cached --quiet; then
+                        echo "No changes to commit"
+                        exit 0
+                    fi
+
+                    git commit -m "docs(changelog): update for $RELEASE_TAG"
+                    git push origin HEAD:"$BRANCH" -f
+
+                    gh pr create \
+                        --base main \
+                        --head "$BRANCH" \
+                        --title "docs(changelog): update for $RELEASE_TAG" \
+                        --body "Automatically update CHANGELOG for release $RELEASE_TAG." || true
