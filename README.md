@@ -1,4 +1,4 @@
-# CuffScript
+# CuffScript Syntax highlight Vscode extension
 
 Syntax highlighting for [CuffScript](https://github.com/cuffscript/cuffscript), a lightweight scripting language with
 readable, natural-language-like syntax.
