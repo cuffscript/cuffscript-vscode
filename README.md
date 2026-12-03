@@ -23,7 +23,7 @@ print(g.greet("Ann"))
 
 - Colours `.cuff` files: keywords, types, functions, classes, numbers, comments and strings, including f-strings.
 - Colours pattern literals (`p"[num]+"i`) down to their tokens, groups, repeats and flags.
-- Knows the built-in functions and those of the libraries (`use DLC:...`) as of CuffScript 6.4.
+- Knows the built-in functions and those of the libraries (`use DLC:...`).
 - Sets up comments (`note:`), brackets and quotes for the language.
 
 ## Install
