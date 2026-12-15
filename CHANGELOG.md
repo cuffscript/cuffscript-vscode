@@ -1,3 +1,11 @@
+## v0.1.2 - 2026-12-15
+
+## Description
+
+- **Added: the functions that CuffScript 6.8.0 and 6.9.0 brought.** `network_request`, `hash_url_encode`, `hash_url_decode` and `list_sort_by` are highlighted as library functions.
+
+---
+
 ## v0.1.1 - 2026-12-12
 
 ## Description
