@@ -1,8 +1,8 @@
 {
   "name": "cuffscript",
   "displayName": "CuffScript",
-  "description": "Syntax highlighting for CuffScript (.cuff)",
-  "version": "0.1.2",
+  "description": "Syntax highlighting and formatting for CuffScript (.cuff)",
+  "version": "0.2.0",
   "publisher": "cuffscript",
   "license": "Apache-2.0",
   "icon": "images/icon.png",
@@ -17,14 +17,30 @@
   "engines": {
     "vscode": "^1.75.0"
   },
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "onLanguage:cuffscript"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": "limited",
+      "description": "In a workspace you have not trusted, cuffscript.formatterPath from the workspace's settings is ignored, so the formatter is looked for on the PATH and in the CuffScript install folders only.",
+      "restrictedConfigurations": [
+        "cuffscript.formatterPath"
+      ]
+    },
+    "virtualWorkspaces": true
+  },
   "categories": [
-    "Programming Languages"
+    "Programming Languages",
+    "Formatters"
   ],
   "keywords": [
     "cuffscript",
     "cuff",
     "syntax",
-    "highlighting"
+    "highlighting",
+    "formatter"
   ],
   "contributes": {
     "languages": [
@@ -46,6 +62,17 @@
         "scopeName": "source.cuff",
         "path": "./syntaxes/cuff.tmLanguage.json"
       }
-    ]
+    ],
+    "configuration": {
+      "title": "CuffScript",
+      "properties": {
+        "cuffscript.formatterPath": {
+          "type": "string",
+          "default": "",
+          "scope": "machine-overridable",
+          "markdownDescription": "Path to `cufffmt`, the CuffScript formatter. Empty: `cufffmt` on the `PATH`, then the folders the Windows installer uses. A relative path is read from the workspace folder."
+        }
+      }
+    }
   }
 }
