@@ -1,3 +1,15 @@
+## v0.2.1 - 2026-12-25
+
+## Description
+
+- **Added: a path in quotes.** `use tools from "./my lib"`, which CuffScript 6.12.0 brought, is coloured as a path, whatever its folder is called.
+- **Added: the methods that CuffScript 6.12.0 brought.** `pad_left`, `pad_right`, `from_char_code` and `type_of` are highlighted after a dot like the other built-in methods.
+- **Fixed: what follows the path of a `use` was coloured as part of the path.** In `use extra from ./lib or_else do:` the path ends at the space, and `or_else`, `else` and `end` after it are keywords.
+- **Fixed: a multi-line comment ended inside a longer word,** such as `legendnote`. Only the word `endnote` ends it, as in the engine.
+- **Checked:** the grammar with the tokenizer that VS Code uses, over every example and test program of CuffScript 6.12.0, against version 0.2.0: only the places above are coloured differently. `vsce package` builds the `.vsix`. **Not checked:** the extension inside a running VS Code, since its code is that of 0.2.0.
+
+---
+
 ## v0.2.0 - 2026-12-20
 
 ## Description
