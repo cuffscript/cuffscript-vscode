@@ -39,7 +39,7 @@
               "name": "punctuation.definition.comment.cuff"
             }
           },
-          "end": "endnote(?![A-Za-z0-9_]).*$",
+          "end": "(?<![A-Za-z0-9_])endnote(?![A-Za-z0-9_]).*$",
           "endCaptures": {
             "0": {
               "name": "punctuation.definition.comment.cuff"
@@ -54,7 +54,7 @@
               "name": "punctuation.definition.comment.cuff"
             }
           },
-          "end": "(endnote)(?![A-Za-z0-9_])",
+          "end": "(?<![A-Za-z0-9_])(endnote)(?![A-Za-z0-9_])",
           "endCaptures": {
             "1": {
               "name": "punctuation.definition.comment.cuff"
@@ -412,7 +412,7 @@
           "name": "keyword.control.import.cuff"
         }
       },
-      "end": "$",
+      "end": "(?=\\s(?:or_else|else|end)(?![A-Za-z0-9_]))|$",
       "patterns": [
         {
           "include": "#comment"
@@ -436,7 +436,7 @@
           "name": "punctuation.separator.comma.cuff"
         },
         {
-          "match": "([A-Za-z_][A-Za-z0-9_]*)\\s+(from)(?![A-Za-z0-9_])\\s*(.*)$",
+          "match": "([A-Za-z_][A-Za-z0-9_]*)\\s+(from)(?![A-Za-z0-9_])\\s*(?:(\"[^\"]*\"|'[^']*')|(\\S*))",
           "captures": {
             "1": {
               "name": "entity.name.namespace.module.cuff"
@@ -445,6 +445,9 @@
               "name": "keyword.control.import.cuff"
             },
             "3": {
+              "name": "string.quoted.path.cuff"
+            },
+            "4": {
               "name": "string.unquoted.path.cuff"
             }
           }
@@ -725,7 +728,7 @@
     "calls": {
       "patterns": [
         {
-          "match": "(\\.)(abs|acos|asin|atan|atan2|average|bit_and|bit_not|bit_or|bit_shl|bit_shr|bit_test|bit_xor|ceil|char_code|clamp|contains|copy|cos|count|done|ends_with|entries|exp|find|find_all|flatten|floor|from_base|from_json|has_key|index_of|join|keys|length|log|log10|log2|lower|match|merge|mod|pow|repeat|replace|replace_all|reverse|round|sign|sin|sort|split|sqrt|starts_with|sum|tan|to_base|to_boolean|to_json|to_number|to_str|trim|trim_end|trim_start|trunc|unique|upper|values)(?=\\s*\\()",
+          "match": "(\\.)(abs|acos|asin|atan|atan2|average|bit_and|bit_not|bit_or|bit_shl|bit_shr|bit_test|bit_xor|ceil|char_code|clamp|contains|copy|cos|count|done|ends_with|entries|exp|find|find_all|flatten|floor|from_base|from_char_code|from_json|has_key|index_of|join|keys|length|log|log10|log2|lower|match|merge|mod|pad_left|pad_right|pow|repeat|replace|replace_all|reverse|round|sign|sin|sort|split|sqrt|starts_with|sum|tan|to_base|to_boolean|to_json|to_number|to_str|trim|trim_end|trim_start|trunc|type_of|unique|upper|values)(?=\\s*\\()",
           "captures": {
             "1": {
               "name": "punctuation.accessor.cuff"

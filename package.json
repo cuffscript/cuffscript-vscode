@@ -2,7 +2,7 @@
   "name": "cuffscript",
   "displayName": "CuffScript",
   "description": "Syntax highlighting and formatting for CuffScript (.cuff)",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "publisher": "cuffscript",
   "license": "Apache-2.0",
   "icon": "images/icon.png",
