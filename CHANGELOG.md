@@ -1,3 +1,12 @@
+## v0.2.2 - 2026-12-27
+
+## Description
+
+- **Added: the function that CuffScript 6.14.0 brought.** `math_to_fixed` is highlighted as a library function, and its method form `to_fixed`, as in `price.to_fixed(2)`, after a dot like the other built-in methods.
+- **Checked:** the two patterns that changed, under Node, against version 0.2.1: both names are matched in a call, but not without parentheses or inside a longer name, and no other name was added or removed. The packed `.vsix` holds the same grammar and code as the repository. **Not checked:** the extension inside a running VS Code, since its code is that of 0.2.1.
+
+---
+
 ## v0.2.1 - 2026-12-25
 
 ## Description
