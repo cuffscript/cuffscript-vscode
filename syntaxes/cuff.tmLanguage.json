@@ -455,15 +455,27 @@
       ]
     },
     "function-header": {
-      "begin": "(?<![A-Za-z0-9_])(func)\\s+([A-Za-z_][A-Za-z0-9_]*)\\s*(\\()",
+      "begin": "(?<![A-Za-z0-9_])(func)\\s+(?:(any|number|str|list|map|boolean|match|pattern|object|empty|[A-Z][A-Za-z0-9_]*)\\s+)?([A-Za-z_][A-Za-z0-9_]*)\\s*(\\()",
       "beginCaptures": {
         "1": {
           "name": "storage.type.function.cuff"
         },
         "2": {
-          "name": "entity.name.function.cuff"
+          "patterns": [
+            {
+              "match": "\\b(?:any|number|str|list|map|boolean|match|pattern|object|empty)\\b",
+              "name": "storage.type.cuff"
+            },
+            {
+              "match": ".+",
+              "name": "entity.name.type.class.cuff"
+            }
+          ]
         },
         "3": {
+          "name": "entity.name.function.cuff"
+        },
+        "4": {
           "name": "punctuation.section.parameters.begin.cuff"
         }
       },
