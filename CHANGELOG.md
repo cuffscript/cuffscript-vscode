@@ -1,3 +1,15 @@
+## v0.3.0 - 2026-12-28
+
+## Description
+
+- **Added: mistakes are shown while you type.** The extension hands the text to `cuffc --check`, which looks a program through without running it, and underlines what it finds: misspelt names, values of the wrong type, wrong calls and syntax errors. Each has its hint, and its code links to the explanation. Unsaved changes are checked, and nothing is written to disk. This needs `cuffc` from CuffScript 7.0.0; an older one finds the first syntax error only, and without one nothing is checked.
+- **Added: the `cuffscript.check` setting** says when: `onType` (the default), `onSave` or `off`.
+- **Added: the `cuffscript.cuffcPath` setting.** Empty by default: `cuffc` is then looked for on the `PATH` and, on Windows, in the folders the CuffScript installer uses. In a workspace that VS Code does not trust, the workspace's own value is ignored.
+- **Tests.** `test/checker.test.js` reads reports and places, also behind Hangul and emoji, and runs a real `cuffc` when `CUFFC` names one.
+- **Checked:** inside VS Code on Windows 11, with a profile of its own: mistakes while typing in a file with unsaved changes and in an untitled one, fast typing, a corrected mistake, the three values of `cuffscript.check`, `cuffc` 7.0.0 and 6.14.0, no `cuffc` at all, and **Format Document**. **Not checked:** macOS and Linux.
+
+---
+
 ## v0.2.3 - 2026-12-28
 
 ## Description
