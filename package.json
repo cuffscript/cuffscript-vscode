@@ -1,8 +1,8 @@
 {
   "name": "cuffscript",
   "displayName": "CuffScript",
-  "description": "Syntax highlighting and formatting for CuffScript (.cuff)",
-  "version": "0.2.3",
+  "description": "Syntax highlighting, mistakes shown as you type, and formatting for CuffScript (.cuff)",
+  "version": "0.3.0",
   "publisher": "cuffscript",
   "license": "Apache-2.0",
   "icon": "images/icon.png",
@@ -24,15 +24,17 @@
   "capabilities": {
     "untrustedWorkspaces": {
       "supported": "limited",
-      "description": "In a workspace you have not trusted, cuffscript.formatterPath from the workspace's settings is ignored, so the formatter is looked for on the PATH and in the CuffScript install folders only.",
+      "description": "In a workspace you have not trusted, cuffscript.formatterPath and cuffscript.cuffcPath from the workspace's settings are ignored, so these programs are looked for on the PATH and in the CuffScript install folders only.",
       "restrictedConfigurations": [
-        "cuffscript.formatterPath"
+        "cuffscript.formatterPath",
+        "cuffscript.cuffcPath"
       ]
     },
     "virtualWorkspaces": true
   },
   "categories": [
     "Programming Languages",
+    "Linters",
     "Formatters"
   ],
   "keywords": [
@@ -40,6 +42,7 @@
     "cuff",
     "syntax",
     "highlighting",
+    "linter",
     "formatter"
   ],
   "contributes": {
@@ -66,6 +69,20 @@
     "configuration": {
       "title": "CuffScript",
       "properties": {
+        "cuffscript.check": {
+          "type": "string",
+          "enum": ["onType", "onSave", "off"],
+          "enumDescriptions": ["While you type.", "When a file is opened or saved.", "Never."],
+          "default": "onType",
+          "scope": "resource",
+          "description": "When files are looked through for mistakes with cuffc. The program is not run."
+        },
+        "cuffscript.cuffcPath": {
+          "type": "string",
+          "default": "",
+          "scope": "machine-overridable",
+          "markdownDescription": "Path to `cuffc`, the CuffScript compiler that finds the mistakes. Empty: `cuffc` on the `PATH`, then the folders the Windows installer uses. A relative path is read from the workspace folder."
+        },
         "cuffscript.formatterPath": {
           "type": "string",
           "default": "",

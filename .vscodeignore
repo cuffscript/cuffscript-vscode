@@ -2,3 +2,4 @@
 .vscodeignore
 *.vsix
 .github/**
+test/**

@@ -1,6 +1,7 @@
 "use strict";
 
 const vscode = require("vscode");
+const { Diagnostics } = require("./diagnostics");
 const { findFormatter, formatText, EXE } = require("./formatter");
 
 let output;
@@ -57,6 +58,7 @@ async function provideEdits(document, _options, token) {
 
 function activate(context) {
     context.subscriptions.push(
+        new Diagnostics(log),
         vscode.languages.registerDocumentFormattingEditProvider("cuffscript", {
             provideDocumentFormattingEdits: provideEdits,
         }),
