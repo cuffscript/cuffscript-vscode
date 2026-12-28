@@ -1,3 +1,12 @@
+## v0.2.3 - 2026-12-28
+
+## Description
+
+- **Added: return types.** In `func number area(...)`, which CuffScript 7.0.0 brought, `number` is coloured as a type and `area` as the function, for every built-in type and for classes. A function without a return type looks as before, also one that is called `list` or `number`.
+- **Checked:** the grammar with the tokenizer that VS Code uses, over every example and test program of CuffScript 7.0.0, against version 0.2.2: only the lines with a return type are coloured differently. **Not checked:** the extension inside a running VS Code, since its code is that of 0.2.2.
+
+---
+
 ## v0.2.2 - 2026-12-27
 
 ## Description
