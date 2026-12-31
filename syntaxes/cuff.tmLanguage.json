@@ -547,6 +547,14 @@
     "loop-header": {
       "patterns": [
         {
+          "match": "(?<=[A-Za-z0-9_)\\]])(?<![A-Za-z0-9_)\\]] by)\\s+(by)(?=\\s+(?!(?:in|is|isa|and|or|matches)(?![A-Za-z0-9_])|[=<>+*/%,~])[^\\n]*(?<![A-Za-z0-9_])do\\s*:)",
+          "captures": {
+            "1": {
+              "name": "keyword.control.loop.cuff"
+            }
+          }
+        },
+        {
           "match": "(?<![A-Za-z0-9_])(loop)\\s+(repeat)\\s+((?:any|number|str|list|map|boolean|match|pattern|object|empty|[A-Z][A-Za-z0-9_]*))\\s+((?!(?:if|else|loop|repeat|while|each|stop|skip|return|fail|await|in|to|at|do|end|with|or_else|from|use|endnote|constant|global|private|async|pure|func|class|extends|add|remove|is|matches|isa|not|and|or|true|false|empty|self|super|note)(?![A-Za-z0-9_]))[A-Za-z_][A-Za-z0-9_]*)(?=\\s*=)",
           "captures": {
             "1": {
