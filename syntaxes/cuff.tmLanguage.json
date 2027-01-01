@@ -25,6 +25,9 @@
       "include": "#declaration"
     },
     {
+      "include": "#declaration-in-brackets"
+    },
+    {
       "include": "#expression"
     }
   ],
@@ -698,6 +701,35 @@
         }
       }
     },
+    "declaration-in-brackets": {
+      "match": "(?<![A-Za-z0-9_])((?:any|number|str|list|map|boolean|match|pattern|object|empty|[A-Z][A-Za-z0-9_]*))\\s+((?!(?:if|else|loop|repeat|while|each|stop|skip|return|fail|await|in|to|at|do|end|with|or_else|from|use|endnote|constant|global|private|async|pure|func|class|extends|add|remove|is|matches|isa|not|and|or|true|false|empty|self|super|note)(?![A-Za-z0-9_]))[A-Za-z_][A-Za-z0-9_]*)(?![A-Za-z0-9_])(?=\\s*(?:[,\\]]|$|note:))",
+      "captures": {
+        "1": {
+          "patterns": [
+            {
+              "match": "\\b(?:any|number|str|list|map|boolean|match|pattern|object|empty)\\b",
+              "name": "storage.type.cuff"
+            },
+            {
+              "match": ".+",
+              "name": "entity.name.type.class.cuff"
+            }
+          ]
+        },
+        "2": {
+          "patterns": [
+            {
+              "match": "\\b[A-Z][A-Z0-9_]*\\b",
+              "name": "variable.other.constant.cuff"
+            },
+            {
+              "match": ".+",
+              "name": "variable.other.readwrite.cuff"
+            }
+          ]
+        }
+      }
+    },
     "numbers": {
       "match": "(?<![A-Za-z0-9_])\\d+(?:\\.\\d+)?(?:[eE][+-]?\\d+)?(?![A-Za-z0-9_])",
       "name": "constant.numeric.cuff"
@@ -812,6 +844,10 @@
     },
     "operators": {
       "patterns": [
+        {
+          "match": "[+\\-*/]=",
+          "name": "keyword.operator.assignment.compound.cuff"
+        },
         {
           "match": "\\*\\*|[+\\-*/%]",
           "name": "keyword.operator.arithmetic.cuff"
