@@ -1,3 +1,12 @@
+## v0.3.1 - 2027-01-01
+
+## Description
+
+- **Added: the step of a loop.** In `loop repeat number i = 1 ~ 10 by 2 do:`, which CuffScript 8.0.0 brought, `by` is coloured as a word of the language. A variable, a parameter or a field called `by` looks as before.
+- **Checked:** the grammar with the tokenizer that VS Code uses, over 431 programs of CuffScript and one project written in it, against version 0.3.0: only the word `by` behind the range of a loop is coloured differently. The tests of the extension with `cuffc` 8.0.0. **Not checked:** the extension inside a running VS Code, since its code is that of 0.3.0.
+
+---
+
 ## v0.3.0 - 2026-12-28
 
 ## Description
