@@ -1,3 +1,13 @@
+## v0.3.2 - 2027-01-01
+
+## Description
+
+- **Added: names in brackets.** In `[number low, number high] = range_of(items)` and `loop each [str name, number score] in rows do:`, which CuffScript 8.1.0 brings, every type and every name has the colour it has in any other declaration, also when the brackets go over several lines. Constants have the colour of constants.
+- **Added: `+=`, `-=`, `*=` and `/=`** are coloured as one sign, as an assignment.
+- **Checked:** the grammar with the tokenizer that VS Code uses, over 477 programs of CuffScript and one project written in it, against version 0.3.1: only the new statements are coloured differently. The tests of the extension with `cuffc` 8.1.0. **Not checked:** the extension inside a running VS Code, since its code is that of 0.3.0.
+
+---
+
 ## v0.3.1 - 2027-01-01
 
 ## Description
