@@ -36,7 +36,7 @@ Download the `.vsix` file, then in VS Code open the **Extensions** view, choose 
 VSIX...**. Or from a terminal:
 
 ```text
-code --install-extension cuffscript-v[version number].vsix
+code --install-extension cuffscript-[version number].vsix
 ```
 
 ## Mistakes as you type
@@ -50,8 +50,8 @@ installer. One from before CuffScript 7.0.0 finds syntax errors only. Without a 
 
 `cuffscript.check` says when files are checked: `onType` (the default), `onSave` or `off`.
 
-Modules are not loaded, so a name that nothing declares is not reported in a file that uses modules, or in one that only declares things and may be a module
-itself.
+Modules are not loaded, so a function or a class that nothing declares is not reported in a file that uses modules, or in one that only declares things and
+may be a module itself. A variable is, from CuffScript 9.0.0 on, since a module shares none with the files around it.
 
 ## Formatting
 
