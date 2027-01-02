@@ -25,6 +25,7 @@ print(g.greet("Ann"))
 - Colours pattern literals (`p"[num]+"i`) down to their tokens, groups, repeats and flags.
 - Knows the built-in functions and those of the libraries (`use DLC:...`).
 - Sets up comments (`note:`), brackets and quotes for the language.
+- Indents the line after `do:` and an open bracket, and moves `end` and `else` back to their block.
 - Shows the mistakes that `cuffc`, CuffScript's compiler, finds in a file while you type: misspelt names, values of the wrong type, wrong calls and
   syntax errors.
 - Formats `.cuff` files with `cufffmt`, CuffScript's formatter: **Format Document** (Shift+Alt+F; Shift+Option+F on macOS) and
