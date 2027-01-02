@@ -1,3 +1,15 @@
+## v0.3.3 - 2027-01-02
+
+## Description
+
+- **Added: automatic indentation.** Enter after `do:` or an open bracket indents the next line, and `end`, `else` and a closing bracket move back to their block as they are typed. A block on one line, such as `if a do: print(a) end`, and comments change nothing. **Reindent Lines** works too.
+    - A name that begins with `end` or `else`, such as `end_time`, at the start of a line moves back as well while it is typed. **Format Document** puts it right.
+- **Corrected: the README.** From CuffScript 9.0.0 on, a variable that nothing declares is reported in files that use modules too. The file to install is `cuffscript-<version>.vsix`, without a `v`.
+- **Repository:** the workflow that writes the changelog uses `actions/checkout@v7`.
+- **Checked:** inside VS Code 1.151 on Windows 11, with a profile of its own: typing nested blocks, `else if`, `or_else`, one-line blocks and comments, and reindenting whole programs. The rules agree with `cufffmt` on 471 programs, except where lines are broken inside brackets in unusual ways. The tests of the extension with `cuffc` 9.0.2. **Not checked:** macOS and Linux.
+
+---
+
 ## v0.3.2 - 2027-01-01
 
 ## Description
